@@ -39,7 +39,7 @@ const toProps = t => {
 const create = o => nf('/pages', 'POST', { parent: { database_id: DB }, properties: toProps(o) }).then(toTask);
 
 async function list() {
-  const since = add(today(), -8);
+  const since = add(today(), -100);
   const out = []; let cursor;
   do {
     const r = await nf(`/databases/${DB}/query`, 'POST', {
@@ -61,7 +61,7 @@ async function sync(tasks) {
   const t = today(), have = new Set(tasks.filter(x => x.series).map(x => x.series + x.start)), made = [];
   for (const T of tasks.filter(x => x.repeat !== 'none' && !x.series)) {
     const s0 = T.start || T.created;
-    for (let d = add(t, -6); d <= t; d = add(d, 1)) {
+    for (let d = add(t, -6); d <= add(t, 1); d = add(d, 1)) { // up to tomorrow, so repeats show in the Tomorrow view
       if (d < s0 || have.has(T.id + d)) continue;
       const hit = T.repeat === 'daily' || (T.repeat === 'weekly' && diff(s0, d) % 7 === 0) || (T.repeat === 'monthly' && +d.slice(8) === Math.min(+s0.slice(8), dim(d)));
       if (hit) made.push(await create({ name: T.name, category: T.category, importance: T.importance, notes: T.notes, start: d, deadline: add(d, T.span), repeat: 'none', span: 0, series: T.id }));
@@ -81,6 +81,11 @@ async function handle(request, env) {
     if (q.get('setup')) { // one-time: adds all columns to your Notion database
       await nf('/databases/' + DB, 'PATCH', { properties: { Category: { select: {} }, Importance: { number: {} }, Start: { date: {} }, Deadline: { date: {} }, Completed: { date: {} }, Notes: { rich_text: {} }, Repeat: { select: {} }, Span: { number: {} }, Series: { rich_text: {} } } });
       return res(200, { ok: 'Database is ready' });
+    }
+    if (q.get('recat')) { // rename (to = new name) or delete (to = '') a category on every page, 40 pages per call
+      const r = await nf(`/databases/${DB}/query`, 'POST', { page_size: 40, filter: { property: 'Category', select: { equals: b.from } } });
+      for (const pg of r.results) await nf('/pages/' + pg.id, 'PATCH', { properties: { Category: { select: b.to ? { name: b.to.replace(/,/g, ' ') } : null } } });
+      return res(200, { done: r.results.length, more: r.has_more });
     }
     if (m === 'GET') { const t = await list(); return res(200, [...t, ...await sync(t)]); }
     if (m === 'POST') return res(200, await create(b));

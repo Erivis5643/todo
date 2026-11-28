@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tasks</title>
+<title>Alpha</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tasks">
+<meta name="apple-mobile-web-app-title" content="Alpha">
 <meta name="theme-color" content="#2f6bff">
 <style>
 :root{--bg:#f6f6f7;--card:#fff;--ink:#111;--mute:#8b8b92;--line:#e7e7ea;--blue:#2f6bff;--red:#d64545;color-scheme:light dark}
@@ -46,7 +46,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:13px;font-weight:600;
 .empty{padding:34px 20px;text-align:center;color:var(--mute)}
 #err{color:var(--red);font-size:12.5px;margin-top:8px}
 .fab{display:none}
-@media(max-width:640px){.add{display:none}.fab{display:grid;place-items:center;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(26px + env(safe-area-inset-bottom));z-index:2147483647;width:58px;height:58px;border:0;border-radius:50%;background:var(--blue);color:#fff;font-size:32px;font-weight:300;box-shadow:0 8px 24px color-mix(in srgb,var(--blue) 45%,transparent)}}
+@media(max-width:640px){.add{display:none}.fab{display:grid;place-items:center;position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:9;width:58px;height:58px;border:0;border-radius:50%;background:var(--blue);color:#fff;font-size:32px;font-weight:300;box-shadow:0 8px 24px color-mix(in srgb,var(--blue) 45%,transparent)}}
 dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(480px,94vw);padding:20px;margin:auto;max-height:92vh}
 dialog::backdrop{background:#0007;backdrop-filter:blur(3px)}
 dialog[open]{animation:up .25s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}
@@ -74,12 +74,24 @@ input:focus,textarea:focus{border-color:var(--blue)}
 .vm svg{flex:none;color:var(--mute)}.vm b{display:block;font-size:14px;font-weight:560}.vm small{display:block;color:var(--mute);font-size:12px}
 .vm .tick{margin-left:auto;color:var(--blue);opacity:0}.vm .on .tick{opacity:1}
 #main>h2:first-child{margin-top:16px}h2 em{font-style:normal;font-weight:650;margin-left:7px;color:var(--blue)}
+h1 small{font-size:12px;font-weight:600;letter-spacing:0;color:var(--blue);margin-left:10px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}.st div{background:var(--bg);border-radius:12px;padding:10px 12px}.st small{display:block;color:var(--mute);font-size:13px;font-weight:600}.st b{font-size:22px;letter-spacing:-.02em}
+.mbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:28px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.mbtn svg{width:16px;height:16px;color:var(--blue)}
+#mo{width:min(560px,94vw);overflow-y:auto}.mh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.rg{width:auto}.rg button{flex:none;padding:7px 12px;font-size:13px}
+.cw{position:relative;margin-top:6px;touch-action:pan-y;user-select:none}.cw svg{display:block;width:100%;height:auto;overflow:visible}
+.gl{stroke:var(--line);stroke-width:1}.gt{fill:var(--mute);font-size:9px}
+.ml{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.pk{fill:var(--card);stroke:var(--blue);stroke-width:2.2}.pt{fill:var(--blue);font-size:11px;font-weight:700;text-anchor:middle}
+.cxl{position:absolute;top:0;bottom:22px;width:1px;background:var(--mute);opacity:.5;pointer-events:none}
+.tt{position:absolute;top:-4px;transform:translate(-50%,-100%);padding:6px 10px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.35;white-space:nowrap;pointer-events:none}.tt b{margin-right:8px}
+.vm hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.cr{display:flex;align-items:center;gap:6px;padding:10px 0;border-top:1px solid var(--line)}.cr:first-child{border-top:0}.cn{flex:1;font-weight:560}.cn em{margin-left:8px;color:var(--mute);font-size:12px;font-style:normal;font-weight:500}.cri{flex:1;padding:7px 10px;border-radius:10px}.cdq{flex:1;font-size:13px}
+.ghost,.danger{padding:6px 8px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.ghost{color:var(--blue)}.danger{color:var(--red)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="top"><h1>Tasks</h1><button class="btn add" data-new>+ New</button></div>
+    <div class="top"><h1>Alpha</h1><button class="btn add" data-new>+ New</button></div>
     <div class="chart" id="chart"></div>
     <div id="err"></div>
   </header>
@@ -89,11 +101,12 @@ input:focus,textarea:focus{border-color:var(--blue)}
     <div class="vm" id="vm" hidden>
       <button data-g="mix"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span><b>Mixed</b><small>Everything by priority</small></span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tick"><path d="M4 10.5l4 4 8-9"/></svg></button>
       <button data-g="grp"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7M3 7h7M12 4h5M12 7h5M3 13h14M3 16h14"/></svg><span><b>Grouped</b><small>Split up by category</small></span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tick"><path d="M4 10.5l4 4 8-9"/></svg></button>
+      <hr><button data-cm><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5h6l7 7-6 6-7-7z"/><circle cx="7" cy="7" r="1"/></svg><span><b>Manage categories</b><small>Rename or delete</small></span></button>
     </div>
   </nav>
   <main id="main"></main>
 </div>
-<button class="fab" data-new aria-label="New task">+</button>
+<button class="fab" data-new aria-label="New Alpha">+</button>
 
 <dialog id="dlg">
   <form id="f" autocomplete="off">
@@ -118,6 +131,8 @@ input:focus,textarea:focus{border-color:var(--blue)}
   </form>
 </dialog>
 <dialog id="day"><h3 id="dayT"></h3><div id="dayB"></div><button class="btn" id="dx" style="width:100%;margin-top:18px;padding:12px">Close</button></dialog>
+<dialog id="mo"><div class="mh"><h3>Momentum</h3><div class="seg rg" id="rg"><button type="button" data-rg="7">Week</button><button type="button" data-rg="30">Month</button><button type="button" data-rg="90">3 months</button></div></div><div id="mb"></div><button class="btn" id="mx" style="width:100%;margin-top:18px;padding:12px">Close</button></dialog>
+<dialog id="cm"><h3>Categories</h3><div id="cmB"></div><p class="sum" id="cmS"></p><button class="btn" id="cmX" style="width:100%;margin-top:14px;padding:12px">Done</button></dialog>
 
 <script>
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
@@ -133,7 +148,8 @@ const dots=n=>`<span class=dots>${[1,2,3,4,5].map(i=>`<i${i<=n?' class=on':''}><
 function firstOn(s,r,n){if(r==='daily')return s;for(let i=0;i<400;i++){const d=add(s,i);if(r==='weekly'?P(d).getDay()===n:+d.slice(8)===n)return d}return s}
 let DAYS=[],wd=1,md=1,view=0,cat='',adding=false,fcat=localStorage.f||'*',mode=localStorage.g||'mix';
 const ic=d=>`<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-const CK=ic('M3.5 8.5l3 3 6-7'),X=ic('M4.5 4.5l7 7M11.5 4.5l-7 7');
+const CK=ic('M3.5 8.5l3 3 6-7'),X=ic('M4.5 4.5l7 7M11.5 4.5l-7 7'),AR=ic('M8 13V3M3.5 7.5L8 3l4.5 4.5');
+const MB=`<button class=mbtn data-mo>${ic('M2 12l4-5 3 3 5-7')}Momentum</button>`;
 let T=JSON.parse(localStorage.t||'[]'),key=localStorage.k||'',cur=null,imp=3,rep='none';
 
 async function api(m='GET',b,q='',again){
@@ -170,7 +186,7 @@ function draw(){
   const cats=[...new Set(T.map(x=>x.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   if(fcat!=='*'&&(!cats.length||!(fcat==='__other'?nowAll.some(x=>!x.category):cats.includes(fcat))))fcat='*';
   const inCat=x=>fcat==='*'||(fcat==='__other'?!x.category:x.category===fcat);
-  const now=nowAll.filter(inCat),soon=open.filter(x=>x.start>ref&&live(x)&&inCat(x)).sort((a,b)=>a.start<b.start?-1:1);
+  const now=nowAll.filter(inCat),soon=open.filter(x=>x.start>ref&&live(x)&&inCat(x)&&!(x.series&&x.start===add(t,1))).sort((a,b)=>a.start<b.start?-1:1);
   const grouped=mode==='grp'&&fcat==='*'&&cats.length>0,hc=grouped||fcat!=='*';
   const done=view?[]:inst.filter(x=>x.completed===t&&inCat(x)),rules=T.filter(x=>isT(x)&&inCat(x));
 
@@ -197,11 +213,11 @@ function draw(){
   };
   const grp=()=>[...new Set(now.map(x=>x.category))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b)).map(k=>{const g=now.filter(x=>x.category===k);return`<h2>${esc(k||'Other')}<em>${g.length}</em></h2><div class=list>${g.map(x=>row(x)).join('')}</div>`}).join('');
   const sec=(h,a,tpl)=>a.length?`<h2>${h}</h2><div class=list>${a.map(x=>row(x,tpl)).join('')}</div>`:'';
-  $('#main').className=view?'pre':'';$('h1').textContent=view?'Tomorrow':'Tasks';
+  $('#main').className=view?'pre':'';$('h1').innerHTML='Alpha'+(view?'<small>Tomorrow</small>':'');
   $('#main').innerHTML=(now.length?(grouped?grp():`<div class=list style="margin-top:8px">${now.map(x=>row(x)).join('')}</div>`):
-    `<div class="list empty" style="margin-top:8px">${fcat!=='*'?'Nothing in this category.':T.length?'All clear for now.':'No tasks yet. Add your first one.'}</div>`)+
-    sec('Coming up',soon)+sec('Done today',done)+
-    (rules.length?`<details><summary>Repeating (${rules.length})</summary><div class=list>${rules.map(x=>row(x,1)).join('')}</div></details>`:'');
+    `<div class="list empty" style="margin-top:8px">${fcat!=='*'?'Nothing in this category.':T.length?'All clear for now.':'No Alpha yet. Add your first one.'}</div>`)+
+    sec('Omega today',done)+
+    (rules.length?`<details><summary>Repeating (${rules.length})</summary><div class=list>${rules.map(x=>row(x,1)).join('')}</div></details>`:'')+MB;
 }
 
 async function toggle(id){
@@ -230,6 +246,15 @@ document.addEventListener('click',e=>{
   if(g('[data-i]'))return setImp(+g('[data-i]').dataset.i);
   if(g('[data-r]')){const r=g('[data-r]').dataset.r;setRep(r);return $('#sp').value={none:0,daily:0,weekly:6,monthly:14}[r]}
   if(g('[data-d]')){const v=g('[data-d]').dataset.d;return $('#dl').value=v?add($('#st').value||today(),+v):''}
+  if(g('[data-cm]')){vm.hidden=true;$('#vb').classList.remove('open');cmE=null;renderCm();return $('#cm').showModal()}
+  if(g('[data-cmr]')){cmE={k:'ren',c:g('[data-cmr]').dataset.cmr};return renderCm()}
+  if(g('[data-cmq]')){cmE={k:'del',c:g('[data-cmq]').dataset.cmq};return renderCm()}
+  if(g('[data-cmx]')){cmE=null;return renderCm()}
+  if(g('[data-cmd]'))return recat(g('[data-cmd]').dataset.cmd,'');
+  if(g('#cmX')||e.target===$('#cm'))return $('#cm').close();
+  if(g('[data-mo]'))return openMo();
+  if(g('[data-rg]')){RG=+g('[data-rg]').dataset.rg;localStorage.rg=RG;return renderMo()}
+  if(e.target===$('#mo'))return $('#mo').close();
   if(g('[data-t]'))return $('#dl').value=today();
   if(g('[data-cat]')){const c=g('[data-cat]').dataset.cat;cat=cat===c?'':c;return renderCats()}
   if(g('[data-newcat]')){adding=true;return renderCats()}
@@ -251,7 +276,7 @@ $('#f').onsubmit=async e=>{
     if(rep!=='none')await load();
   }catch(x){err(x)}
 };
-$('#del').onclick=()=>{if(!confirm('Delete this task?'))return;const id=cur.id;T=T.filter(a=>a.id!==id);$('#dlg').close();draw();api('DELETE',null,'?id='+id).catch(err)};
+$('#del').onclick=()=>{if(!confirm('Delete this Alpha?'))return;const id=cur.id;T=T.filter(a=>a.id!==id);$('#dlg').close();draw();api('DELETE',null,'?id='+id).catch(err)};
 function renderCats(){
   const all=[...new Set([...T.map(x=>x.category),cat].filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   $('#cg').innerHTML=all.map(c=>`<button type=button class="pill${c===cat?' on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')+(adding?'<input id=cn class=pill-in placeholder="New category" maxlength=30>':'<button type=button class="pill add" data-newcat>+ New</button>');
@@ -260,10 +285,74 @@ function renderCats(){
 function commitCat(){if(!adding)return;adding=false;const v=($('#cn')?.value||'').trim().replace(/,/g,' ');if(v)cat=v;renderCats()}
 document.addEventListener('keydown',e=>{if(e.target.id==='cn'&&e.key==='Enter'){e.preventDefault();commitCat()}});
 document.addEventListener('focusout',e=>{if(e.target.id==='cn')commitCat()});
+let RG=+localStorage.rg||30,MD=[],MR=[];
+const fmt=d=>P(d).toLocaleDateString('en',{day:'numeric',month:'short'});
+// Momentum: ONE value per day, built from
+//  - recent form: smoothed average of the daily importance-weighted % (recent days count most)
+//  - 14-day average and consistency: erratic weeks lose up to 12%
+//  - personal baseline: your own average of the 7 days before. Better than that moves the line up, worse moves it down
+//  - 100% streak lift: grows with every perfect day in a row and never saturates, so near-perfect averages still show growth
+function moData(){
+  const t=today(),by={};
+  T.filter(x=>!isT(x)).forEach(x=>{const d=x.deadline||x.completed;if(!d)return;const ok=!!x.completed&&(!x.deadline||x.completed<=x.deadline),s=by[d]=by[d]||{n:0,k:0};s.n+=x.importance;if(ok)s.k+=x.importance});
+  let st=0,e=null,ls=0,v=null;const hist=[];
+  return[...Array(100)].map((_,i)=>{const d=add(t,i-99),s=by[d]||{n:0,k:0},p=s.n?100*s.k/s.n:null;
+    if(p!==null&&(d<t||p===100)){ // a day counts once it is over (or already perfect)
+      const w=hist.slice(-7),wn=w.reduce((a,x)=>a+x.n,0),base=w.length>=3&&wn?100*w.reduce((a,x)=>a+x.k,0)/wn:null;
+      st=p===100?st+1:0;e=e===null?p:e+.3*(p-e);hist.push({p,n:s.n,k:s.k});
+      const h=hist.slice(-14),n=h.reduce((a,x)=>a+x.n,0),avg=100*h.reduce((a,x)=>a+x.k,0)/n,l=hist.slice(-7).map(x=>x.p),mu=l.reduce((a,b)=>a+b,0)/l.length,sd=Math.sqrt(l.reduce((a,b)=>a+(b-mu)**2,0)/l.length);
+      const core=(.65*e+.35*avg)*(1-Math.min(.12,sd/100*.3));
+      ls+=.4*(30*(1-.85**st)-ls);
+      v=Math.max(0,core+(base===null?0:.6*(e-base))+ls)}
+    return{d,v}});
+}
+const sm=a=>a.map((p,i)=>{if(!i)return'M'+p;const q=a[i-1],x=(q[0]+p[0])/2;return`C${x},${q[1]} ${x},${p[1]} ${p}`}).join('');
+function moChart(R){
+  const vs=R.filter(r=>r.v!==null).map(r=>r.v),mn=Math.min(...vs),mx=Math.max(...vs),pd=Math.max(6,(mx-mn)*.12),lo=Math.max(0,Math.floor((mn-pd)/10)*10);let hi=Math.ceil((mx+pd)/10)*10;if(hi-lo<30)hi=lo+30;
+  const W=340,H=150,Z=14,n=R.length,X=i=>10+i*(W-26)/Math.max(n-1,1),Y=v=>Z+H*(1-(v-lo)/(hi-lo));
+  const pts=R.map((r,i)=>r.v===null?0:[X(i),Y(r.v)]).filter(Boolean),L=pts.at(-1),lv=R.findLast(r=>r.v!==null).v;
+  const grid=[lo,(lo+hi)/2,hi].map(v=>`<line x1=0 x2=${W} y1=${Y(v)} y2=${Y(v)} class=gl /><text x=0 y=${Y(v)-3} class=gt>${Math.round(v)}</text>`).join('');
+  const line=pts.length>1?`<path d="${sm(pts)}L${L[0]},${Z+H}L${pts[0][0]},${Z+H}Z" fill="url(#af)" /><path d="${sm(pts)}" class=ml stroke="url(#sg)" />`:'';
+  const dates=[0,Math.floor((n-1)/2),n-1].map((i,j)=>`<text x=${X(i)} y=${Z+H+16} class=gt style="text-anchor:${j==0?'start':j==2?'end':'middle'}">${fmt(R[i].d)}</text>`).join('');
+  return`<div class=cw><svg viewBox="0 0 ${W} ${Z+H+22}"><defs><linearGradient id=sg gradientUnits=userSpaceOnUse x1=0 y1=${Y(hi)} x2=0 y2=${Y(lo)}><stop offset=0 style="stop-color:var(--blue)" /><stop offset=1 style="stop-color:var(--mute)" /></linearGradient><linearGradient id=af x1=0 y1=0 x2=0 y2=1><stop offset=0 style="stop-color:var(--blue);stop-opacity:.16" /><stop offset=1 style="stop-color:var(--blue);stop-opacity:0" /></linearGradient></defs>${grid}${line}<circle cx=${L[0]} cy=${L[1]} r=4 class=pk /><text x=${Math.min(L[0],W-12)} y=${L[1]-10} class=pt>${Math.round(lv)}</text>${dates}</svg><i class=cxl hidden></i><div class=tt hidden></div></div>`;
+}
+function renderMo(){
+  MD=moData();MR=MD.slice(-RG);
+  $('#mb').innerHTML=MR.some(r=>r.v!==null)?moChart(MR):'<p class=sum>Finish a few Alpha and your line shows up here.</p>';
+  document.querySelectorAll('#rg button').forEach(b=>b.classList.toggle('on',+b.dataset.rg===RG));
+}
+const openMo=()=>{renderMo();$('#mo').showModal()};
+function tip(e,hide){
+  const c=e.target.closest?.('.cw');if(!c)return;const tt=c.querySelector('.tt'),cx=c.querySelector('.cxl');
+  if(hide){tt.hidden=cx.hidden=true;return}
+  const r=c.getBoundingClientRect(),n=MR.length,i=Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left)/r.width*(n-1)))),k=MR[i],x=i/Math.max(n-1,1)*100;
+  tt.innerHTML=`<b>${fmt(k.d)}</b>${k.v===null?'–':Math.round(k.v)}`;
+  tt.style.left=`clamp(50px,${x}%,calc(100% - 50px))`;cx.style.left=x+'%';tt.hidden=cx.hidden=false;
+}
+$('#mb').addEventListener('pointermove',tip);$('#mb').addEventListener('pointerdown',tip);
+$('#mb').addEventListener('pointerout',e=>{if(!e.relatedTarget?.closest?.('.cw'))tip(e,1)});
+$('#mx').onclick=()=>$('#mo').close();
+let cmE=null;
+function renderCm(){
+  const cs=[...new Set(T.map(x=>x.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  $('#cmB').innerHTML=cs.length?cs.map(c=>{const n=T.filter(x=>x.category===c&&!x.completed).length,k=cmE&&cmE.c===c?cmE.k:'',q=esc(c);
+    return'<div class=cr>'+(k==='ren'?`<input class=cri value="${q}" data-from="${q}" maxlength=30>`:k==='del'?`<span class=cdq>Delete “${q}”? Its Alpha stay, without a category.</span>`:`<span class=cn>${q}<em>${n} open</em></span>`)+
+      (k==='del'?`<button class=ghost data-cmx>Cancel</button><button class=danger data-cmd="${q}">Delete</button>`:k==='ren'?'<button class=ghost data-cmx>Cancel</button>':`<button class=ghost data-cmr="${q}">Rename</button><button class=danger data-cmq="${q}">Delete</button>`)+'</div>'}).join(''):'<p class=sum>No categories yet.</p>';
+  const i=$('.cri');if(i){i.focus();i.select()}
+}
+async function recat(from,to){
+  cmE=null;$('#cmS').textContent='Working…';
+  try{for(;;){const r=await api('POST',{from,to},'?recat=1');if(!r.more)break}}catch(e){err(e)}
+  if(fcat===from){fcat=to||'*';localStorage.f=fcat}
+  await load();$('#cmS').textContent='';renderCm();
+}
+document.addEventListener('keydown',e=>{if(!e.target.classList?.contains('cri'))return;
+  if(e.key==='Enter'){e.preventDefault();const v=e.target.value.trim().replace(/,/g,' '),f=e.target.dataset.from;if(v&&v!==f)recat(f,v);else{cmE=null;renderCm()}}
+  if(e.key==='Escape'){e.stopPropagation();e.preventDefault();cmE=null;renderCm()}});
 function showDay(i){
   const s=DAYS[i],r=(x,ok)=>`<div class=hrow><span class="ic ${ok?'y':'n'}">${ok?CK:X}</span><div class=body><div class=nm>${esc(x.name)}</div><div class=meta>${x.completed&&!ok?`<span>Done ${dm(x.completed)}</span>`:''}${x.category?`<span>${esc(x.category)}</span>`:''}${dots(x.importance)}</div></div></div>`;
   $('#dayT').textContent=P(s.d).toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'});
-  $('#dayB').innerHTML=(s.items.length?`<p class=sum>${s.items.filter(a=>a.ok).length} of ${s.items.length} done</p>`+s.items.map(a=>r(a.x,a.ok)).join(''):'<p class=sum>Nothing was due.</p>')+(s.early.length?'<h2>Also finished</h2>'+s.early.map(x=>r(x,1)).join(''):'');
+  $('#dayB').innerHTML=(s.items.length?`<div class=st><div><small>α</small><b>${s.items.length}</b></div><div><small>Ω</small><b>${s.items.filter(a=>a.ok).length}</b></div><div><small>%</small><b>${s.p}</b></div></div>`+s.items.map(a=>r(a.x,a.ok)).join(''):'<p class=sum>No Alpha that day.</p>')+(s.early.length?'<h2>Also Omega</h2>'+s.early.map(x=>r(x,1)).join(''):'');
   $('#day').showModal();
 }
 $('#dx').onclick=()=>$('#day').close();
