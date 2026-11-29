@@ -82,11 +82,6 @@ async function handle(request, env) {
       await nf('/databases/' + DB, 'PATCH', { properties: { Category: { select: {} }, Importance: { number: {} }, Start: { date: {} }, Deadline: { date: {} }, Completed: { date: {} }, Notes: { rich_text: {} }, Repeat: { select: {} }, Span: { number: {} }, Series: { rich_text: {} } } });
       return res(200, { ok: 'Database is ready' });
     }
-    if (q.get('recat')) { // rename (to = new name) or delete (to = '') a category on every page, 40 pages per call
-      const r = await nf(`/databases/${DB}/query`, 'POST', { page_size: 40, filter: { property: 'Category', select: { equals: b.from } } });
-      for (const pg of r.results) await nf('/pages/' + pg.id, 'PATCH', { properties: { Category: { select: b.to ? { name: b.to.replace(/,/g, ' ') } : null } } });
-      return res(200, { done: r.results.length, more: r.has_more });
-    }
     if (m === 'GET') { const t = await list(); return res(200, [...t, ...await sync(t)]); }
     if (m === 'POST') return res(200, await create(b));
     if (m === 'PATCH') { const { id, ...f } = b; return res(200, toTask(await nf('/pages/' + id, 'PATCH', { properties: toProps(f) }))); }
