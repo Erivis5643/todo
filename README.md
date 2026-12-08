@@ -20,3 +20,4 @@ Open the address in Safari > Share > Add to Home Screen.
 ## Board and Dashboard
 - The Board needs one extra Notion column ("Status"). After deploying, open `/api?setup=1&key=YOUR_PASSWORD` once more to add it.
 - Habits are repeating tasks that repeat daily. They sit in their own "Habits" section in the list.
+- Counters: write the count and goal in the title, for example "Send emails 4/10". The numbers become a counter with +1. This needs two more Notion columns ("Goal", "Count"): open `/api?setup=1&key=YOUR_PASSWORD` once more after deploying.
