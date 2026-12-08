@@ -16,3 +16,7 @@ Open the address in Safari > Share > Add to Home Screen.
 - Repeating tasks are template rows (Repeat is not "none"). The app creates a normal row per day/week/month. They are listed under "Repeating".
 - Sorting: importance x 2, plus up to 10 points as the deadline gets closer. A day ends at 03:00.
 - Chart: a task counts on its deadline day, weighted by importance. Tap a past day to see it.
+
+## Board and Dashboard
+- The Board needs one extra Notion column ("Status"). After deploying, open `/api?setup=1&key=YOUR_PASSWORD` once more to add it.
+- Habits are repeating tasks that repeat daily. They sit in their own "Habits" section in the list.

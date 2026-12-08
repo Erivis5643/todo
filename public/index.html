@@ -69,6 +69,24 @@ input:focus,textarea:focus{border-color:var(--blue)}
 .tt{position:absolute;top:-4px;transform:translate(-50%,-100%);padding:6px 10px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.35;white-space:nowrap;pointer-events:none}.tt b{margin-right:8px}
 .lnk{display:block;margin:14px auto 0;padding:4px 8px;border:0;background:none;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.rp{margin-left:7px;color:var(--mute);vertical-align:-2px}
 header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px}#err{grid-column:1/-1}@media(max-width:640px){header{grid-template-columns:1fr}}
+body.wide .wrap{max-width:1080px}
+h2 em{font-style:normal;font-weight:650;margin-left:7px;color:var(--blue)}.ip{color:var(--blue);font-weight:600}
+#bar{position:relative;margin-top:10px}
+.vsw{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.vsw svg{color:var(--mute)}#vic{display:grid;color:var(--blue)}
+.vpop{position:absolute;top:calc(100% + 6px);left:0;z-index:20;width:270px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 14px 40px #0003;animation:pop .16s ease-out;transform-origin:top left}@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.vpop button{display:flex;align-items:center;gap:11px;width:100%;padding:9px 10px;border:0;border-radius:9px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.vpop button:hover{background:var(--bg)}.vpop svg{flex:none;color:var(--mute)}.vpop b{display:block;font-size:14px;font-weight:560}.vpop small{display:block;color:var(--mute);font-size:12px}.vpop .tick{margin-left:auto;color:var(--blue);opacity:0}.vpop .on .tick{opacity:1}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px;align-items:start}
+.kcol{padding:10px;border-radius:16px;background:var(--card);min-height:180px;transition:background .15s}.kcol.over{outline:2px dashed var(--blue);outline-offset:-2px;background:color-mix(in srgb,var(--blue) 7%,var(--card))}
+.kh{display:flex;justify-content:space-between;padding:4px 6px 10px;font-weight:650}.kh span{color:var(--mute);font-weight:600}.kb{display:flex;flex-direction:column;gap:8px;min-height:90px}
+.kx{padding:22px 10px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mute);font-size:13px;text-align:center}
+.kc{padding:11px 12px;border-radius:12px;background:var(--bg);border:1px solid transparent;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.kc:hover{border-color:var(--line)}.kc.dragging{opacity:.35}
+.kc.ghost{position:fixed;z-index:2147483000;width:var(--w);margin:0;background:var(--card);border-color:var(--line);box-shadow:0 14px 34px #0004;transform:rotate(1.5deg);pointer-events:none;cursor:grabbing}
+.kt{display:flex;gap:10px;align-items:flex-start}.kc.done .nm{text-decoration:line-through;color:var(--mute)}.kn{margin:6px 0 2px 33px;color:var(--mute);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.kc .meta{margin-left:33px}.dueT{color:var(--blue);font-weight:650}
+@media(max-width:700px){.board{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -16px 0;padding:0 16px 8px}.kcol{scroll-snap-align:center}}
+.dh{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 8px}.dh h2{margin:0}.gc{padding:14px 16px 6px;border-radius:16px;background:var(--card)}
+.dgrid{display:grid;gap:0 18px}@media(min-width:900px){.dgrid{grid-template-columns:1fr 1fr}}
+.pad{padding:4px 16px}.hb{padding:12px 0;border-top:1px solid var(--line)}.hb:first-child{border-top:0}.hr{display:flex;justify-content:space-between;gap:10px;font-weight:560}.hr small{margin-left:8px;color:var(--mute);font-weight:500;text-transform:capitalize}.hr b{font-variant-numeric:tabular-nums}
+.bar{height:8px;margin:8px 0 6px;border-radius:5px;background:var(--line);overflow:hidden}.bar div{height:100%;border-radius:5px;background:var(--blue);transition:width .6s cubic-bezier(.2,.8,.2,1)}.bar .lo{background:var(--mute)}.hb>small{color:var(--mute);font-size:12px}
 </style>
 </head>
 <body>
@@ -79,6 +97,7 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px
     <div id="err"></div>
   </header>
   
+  <div id="bar"><button class="vsw" id="vsw"><span id="vic"></span><b id="vnm">List</b><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button><div class="vpop" id="vpop" hidden></div></div>
   <main id="main"></main>
 </div>
 <button class="fab" data-new aria-label="New Alpha">+</button>
@@ -101,12 +120,12 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px
       <div id="mdw" hidden><label>On day of the month</label><div class="grid" id="mdg"></div></div>
       <div id="spw" hidden><label>Days to finish each repeat</label><input type="number" id="sp" min="0" inputmode="numeric"></div>
     </div>
+    <div id="stw" hidden><label>Status</label><div class="seg" id="stat"><button type="button" data-st="todo">Not started</button><button type="button" data-st="prog">In progress</button><button type="button" data-st="done">Done</button></div></div>
     <label>Notes</label><textarea id="nt" rows="3"></textarea>
     <div class="acts"><button type="button" class="btn del" id="del" hidden>Delete</button><button class="btn">Save</button></div>
   </form>
 </dialog>
-<dialog id="day"><h3 id="dayT"></h3><div id="dayB"></div><button class="lnk" data-mo>Momentum</button><button class="btn" id="dx" style="width:100%;margin-top:18px;padding:12px">Close</button></dialog>
-<dialog id="mo"><div class="mh"><h3>Momentum</h3><div class="seg rg" id="rg"><button type="button" data-rg="7">Week</button><button type="button" data-rg="30">Month</button><button type="button" data-rg="90">3 months</button></div></div><div id="mb"></div><button class="btn" id="mx" style="width:100%;margin-top:18px;padding:12px">Close</button></dialog>
+<dialog id="day"><h3 id="dayT"></h3><div id="dayB"></div><button class="btn" id="dx" style="width:100%;margin-top:18px;padding:12px">Close</button></dialog>
 
 <script>
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
@@ -120,7 +139,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const isT=x=>x.repeat!=='none'&&!x.series;
 const dots=n=>`<span class=dots>${[1,2,3,4,5].map(i=>`<i${i<=n?' class=on':''}></i>`).join('')}</span>`;
 function firstOn(s,r,n){if(r==='daily')return s;for(let i=0;i<400;i++){const d=add(s,i);if(r==='weekly'?P(d).getDay()===n:+d.slice(8)===n)return d}return s}
-let DAYS=[],wd=1,md=1,view=0;
+let DAYS=[],wd=1,md=1,view=0,HS=new Set(),V=localStorage.v||'list',cs='todo',cs0='todo';
+if(!['list','board','dash'].includes(V))V='list';
+const isHab=x=>HS.has(x.series),colOf=x=>x.completed?'done':x.status==='In progress'?'prog':'todo';
 const ic=d=>`<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const CK=ic('M3.5 8.5l3 3 6-7'),X=ic('M4.5 4.5l7 7M11.5 4.5l-7 7'),AR=ic('M8 13V3M3.5 7.5L8 3l4.5 4.5');
 const RP=`<svg class=rp viewBox="0 0 24 24" width=13 height=13 fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M23 4v6h-6M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>`;
@@ -137,6 +158,7 @@ async function load(){try{T=await api();localStorage.t=JSON.stringify(T);err()}c
 
 function draw(){
   const t=today(),inst=T.filter(x=>!isT(x));
+  HS=new Set(T.filter(x=>isT(x)&&x.repeat==='daily').map(x=>x.id));
   // completion chart: a task counts on its deadline day (undated tasks on the day they are finished)
   const S=[...Array(8)].map((_,i)=>{const d=add(t,i-6),items=[];let n=0,k=0;
     inst.forEach(x=>{if((x.deadline||x.completed)!==d)return;const ok=!!x.completed&&(!x.deadline||x.completed<=x.deadline);n+=x.importance;if(ok)k+=x.importance;items.push({x,ok})});
@@ -156,28 +178,45 @@ function draw(){
   const sort=a=>a.sort((a,b)=>pr(b)-pr(a)||left(a)-left(b));
   const open=inst.filter(x=>!x.completed);
   const live=x=>!x.deadline||x.deadline>=ref;
-  const now=sort(open.filter(x=>(!x.start||x.start<=ref)&&live(x)));
-  const done=view?[]:inst.filter(x=>x.completed===t),rules=T.filter(isT);
+  const now=sort(open.filter(x=>(!x.start||x.start<=ref)&&live(x)&&!isHab(x)));
+  const hab=inst.filter(x=>isHab(x)&&x.deadline===ref).sort((a,b)=>!!a.completed-!!b.completed||b.importance-a.importance);
+  const done=view?[]:inst.filter(x=>x.completed===t&&!isHab(x)),rules=T.filter(isT);
 
   const row=(x,tpl)=>{
     const d=x.deadline?diff(t,x.deadline):null,span=x.deadline?diff(x.start||x.created,x.deadline):0;
     const last=!tpl&&!x.completed&&x.deadline===ref&&span>=3;
-    let when=tpl?{daily:'Every day',weekly:'Every week',monthly:'Every month'}[x.repeat]+(x.span?`, ${x.span} days to finish`:''):
+    let when=isHab(x)?'':tpl?{daily:'Every day',weekly:'Every week',monthly:'Every month'}[x.repeat]+(x.span?`, ${x.span} days to finish`:''):
       x.start>ref?'Starts '+dm(x.start):d===null?'':
       d===0?(last?'Last day':'Due today'):d===1?(last?'Last day':'Due tomorrow'):d<0?`Due ${dm(x.deadline)}`:`Due ${dm(x.deadline)} (${d} days)`;
     return`<div class="task${x.completed?' done':''}${last?' last':''}" data-id="${x.id}">`+
       (tpl?'':`<button class=chk aria-label="Done">${CK}</button>`)+
-      `<div class=body><div class=nm>${esc(x.name)}${x.series||tpl?RP:''}</div><div class=meta>${when?`<span class=when>${when}</span>`:''}`+
+      `<div class=body><div class=nm>${esc(x.name)}${(x.series&&!isHab(x))||tpl?RP:''}</div><div class=meta>${when?`<span class=when>${when}</span>`:''}${x.status==='In progress'&&!x.completed?'<span class=ip>In progress</span>':''}`+
       
       `${dots(x.importance)}</div>`+
       (x.notes?`<div class=note>${esc(x.notes)}</div>`:'')+`</div></div>`;
   };
   const sec=(h,a,tpl)=>a.length?`<h2>${h}</h2><div class=list>${a.map(x=>row(x,tpl)).join('')}</div>`:'';
-  $('#main').className=view?'pre':'';
-  $('#main').innerHTML=(now.length?`<div class=list style="margin-top:8px">${now.map(x=>row(x)).join('')}</div>`:
-    `<div class="list empty" style="margin-top:8px">${T.length?'All clear for now.':'No Alpha yet. Add your first one.'}</div>`)+
+  $('#main').className=V==='list'&&view?'pre':'';document.body.classList.toggle('wide',V!=='list');
+  $('#vnm').textContent={list:'List',board:'Board',dash:'Dashboard'}[V];$('#vic').innerHTML=SVG(VI[V]);document.querySelectorAll('#vpop [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===V));
+  const listHTML=()=>(now.length?`<div class=list style="margin-top:8px">${now.map(x=>row(x)).join('')}</div>`:`<div class="list empty" style="margin-top:8px">${T.length?'All clear for now.':'No Alpha yet. Add your first one.'}</div>`)+
+    (hab.length?`<h2>Habits<em>${hab.filter(x=>x.completed).length}/${hab.length}</em></h2><div class=list>${hab.map(x=>row(x)).join('')}</div>`:'')+
     sec('Omega today',done)+
     (rules.length?`<details><summary>Repeating (${rules.length})</summary><div class=list>${rules.map(x=>row(x,1)).join('')}</div></details>`:'');
+  const dueL=x=>{if(!x.deadline)return'';const d=diff(t,x.deadline);return`<span class="${d<=0?'dueT':''}">${d===0?'Due today':d===1?'Due tomorrow':'Due '+dm(x.deadline)}</span>`};
+  const card=x=>`<div class="kc${x.completed?' done':''}" data-kid="${x.id}"><div class=kt><button class=chk aria-label="Done">${CK}</button><div class=nm>${esc(x.name)}${x.series&&!isHab(x)?RP:''}</div></div>${x.notes?`<div class=kn>${esc(x.notes)}</div>`:''}<div class=meta>${x.completed?`<span>${x.completed===t?'Done today':'Done '+dm(x.completed)}</span>`:dueL(x)}${x.status==='In progress'&&!x.completed?'<span class=ip>In progress</span>':''}${dots(x.importance)}</div></div>`;
+  const boardHTML=()=>{
+    const it={todo:[],prog:[],done:inst.filter(x=>x.completed&&x.completed>=add(t,-2)&&!isHab(x)).sort((a,b)=>a.completed<b.completed?1:-1)};
+    now.forEach(x=>it[colOf(x)].push(x));
+    return`<div class=board>${[['todo','Not started'],['prog','In progress'],['done','Done']].map(([k,n])=>`<div class=kcol data-col=${k}><div class=kh><b>${n}</b><span>${it[k].length}</span></div><div class=kb>${it[k].map(card).join('')||'<div class=kx>Drop here</div>'}</div></div>`).join('')}</div>`};
+  const dashHTML=()=>{
+    MD=moData();MR=MD.slice(-RG);
+    const from=add(t,-(RG-1)),g={};
+    inst.filter(x=>x.series&&x.deadline&&x.deadline>=from&&x.deadline<=t&&(x.deadline<t||x.completed)).forEach(x=>(g[x.series]=g[x.series]||[]).push(x));
+    const hit=x=>x.completed&&x.completed<=x.deadline;
+    const st=Object.entries(g).map(([id,a])=>{a.sort((p,q)=>p.deadline<q.deadline?-1:1);const ok=a.filter(hit).length;let s=0;for(let i=a.length-1;i>=0&&hit(a[i]);i--)s++;const tp=T.find(x=>x.id===id);return{name:(tp||a[0]).name,rep:tp?tp.repeat:'',h:HS.has(id),ok,n:a.length,p:ok/a.length,s}}).sort((a,b)=>b.p-a.p||b.n-a.n);
+    const grp=(h,l,empty)=>`<div><h2>${h}</h2>${l.length?`<div class="list pad">${l.map(x=>{const p=Math.round(x.p*100);return`<div class=hb><div class=hr><span>${esc(x.name)}${x.h?'':`<small>${x.rep||'repeat'}</small>`}</span><b>${p}%</b></div><div class=bar><div class="${p<50?'lo':''}" style="width:${p}%"></div></div><small>${x.ok} of ${x.n} done${x.s>1?`, streak ${x.s}`:''}</small></div>`}).join('')}</div>`:`<div class="list empty">${empty}</div>`}</div>`;
+    return`<div class=dh><h2>Momentum</h2><div class="seg rg">${[[7,'Week'],[30,'Month'],[90,'3 months']].map(([n,l])=>`<button type=button data-rg=${n}${RG===n?' class=on':''}>${l}</button>`).join('')}</div></div><div class=gc>${MR.some(r=>r.v!==null)?moChart(MR):'<p class=sum>Finish a few Alpha and your line shows up here.</p>'}</div><div class=dgrid>${grp('Habits',st.filter(x=>x.h),'No habits yet. Add an Alpha that repeats daily.')}${grp('Repeating',st.filter(x=>!x.h),'No weekly or monthly repeats yet.')}</div>`};
+  $('#main').innerHTML=V==='board'?boardHTML():V==='dash'?dashHTML():listHTML();
 }
 
 async function toggle(id){
@@ -185,6 +224,7 @@ async function toggle(id){
   try{await api('PATCH',{id,completed:x.completed})}catch(e){err(e)}
 }
 const setImp=n=>{imp=n;document.querySelectorAll('#imp button').forEach(b=>b.classList.toggle('on',+b.dataset.i===n))};
+const setSt=n=>{cs=n;document.querySelectorAll('#stat button').forEach(b=>b.classList.toggle('on',b.dataset.st===n))};
 const setRep=r=>{rep=r;document.querySelectorAll('#rep button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));$('#spw').hidden=r==='none';$('#wkw').hidden=r!=='weekly';$('#mdw').hidden=r!=='monthly'};
 const setWd=n=>{wd=n;document.querySelectorAll('#wk button').forEach(b=>b.classList.toggle('on',+b.dataset.w===n))};
 const setMd=n=>{md=n;document.querySelectorAll('#mdg button').forEach(b=>b.classList.toggle('on',+b.dataset.m===n))};
@@ -194,21 +234,25 @@ function openForm(x){
   $('#n').value=x?.name||'';const sd=view?add(today(),1):today();$('#st').value=x?(x.start||''):sd;$('#dl').value=x?(x.deadline||''):sd;
   $('#sp').value=x?.span??14;$('#nt').value=x?.notes||'';setImp(x?.importance||3);setRep(x?.repeat||'none');
   if(x&&isT(x)&&x.start){setWd(P(x.start).getDay());setMd(+x.start.slice(8))}else{setWd(1);setMd(1)}
-  $('#rw').hidden=!!x?.series;$('#del').hidden=!x;$('#dlg').showModal();
+  $('#rw').hidden=!!x?.series;cs0=x&&!isT(x)?colOf(x):'todo';setSt(cs0);$('#stw').hidden=!x||isT(x);$('#del').hidden=!x;$('#dlg').showModal();
 }
 document.addEventListener('click',e=>{
-  const g=s=>e.target.closest(s);
+  const g=s=>e.target.closest(s),vp=$('#vpop');
+  if(g('#vsw')){vp.hidden=!vp.hidden;return}
+  if(!vp.hidden&&!g('#vpop'))vp.hidden=true;
+  if(g('[data-v]')){V=g('[data-v]').dataset.v;localStorage.v=V;vp.hidden=true;if(V!=='list')view=0;return draw()}
+  if(g('[data-st]'))return setSt(g('[data-st]').dataset.st);
+  const kc=g('.kc');
+  if(kc){if(Date.now()-jd<400)return;if(g('.chk'))return toggle(kc.dataset.kid);return openForm(T.find(a=>a.id===kc.dataset.kid))}
   if(g('[data-new]'))return openForm();
   if(g('[data-i]'))return setImp(+g('[data-i]').dataset.i);
   if(g('[data-r]')){const r=g('[data-r]').dataset.r;setRep(r);return $('#sp').value={none:0,daily:0,weekly:6,monthly:14}[r]}
   if(g('[data-d]')){const v=g('[data-d]').dataset.d;return $('#dl').value=v?add($('#st').value||today(),+v):''}
-  if(g('[data-mo]')){$('#day').close();return openMo()}
-  if(g('[data-rg]')){RG=+g('[data-rg]').dataset.rg;localStorage.rg=RG;return renderMo()}
-  if(e.target===$('#mo'))return $('#mo').close();
+  if(g('[data-rg]')){RG=+g('[data-rg]').dataset.rg;localStorage.rg=RG;return draw()}
   if(g('[data-t]'))return $('#dl').value=today();
   if(g('[data-w]'))return setWd(+g('[data-w]').dataset.w);
   if(g('[data-m]'))return setMd(+g('[data-m]').dataset.m);
-  if(g('[data-day]')){const i=+g('[data-day]').dataset.day;if(i<6)return showDay(i);view=i-6;return draw()}
+  if(g('[data-day]')){const i=+g('[data-day]').dataset.day;if(i<6)return showDay(i);view=i-6;V='list';localStorage.v=V;return draw()}
   if(e.target===$('#day'))return $('#day').close();
   if(e.target===$('#dlg'))return $('#dlg').close();
   const row=g('.task');if(!row)return;
@@ -217,6 +261,7 @@ document.addEventListener('click',e=>{
 $('#f').onsubmit=async e=>{
   e.preventDefault();
   const o={name:$('#n').value.trim(),importance:imp,start:rep==='none'?($('#st').value||null):firstOn($('#st').value||today(),rep,rep==='weekly'?wd:md),deadline:$('#dl').value||null,notes:$('#nt').value,repeat:rep,span:+$('#sp').value||0};
+  if(cur&&!isT(cur)&&cs!==cs0){if(cs==='done')o.completed=today();else{o.completed=null;o.status=cs==='prog'?'In progress':'Not started'}}
   $('#dlg').close();
   try{
     if(cur){Object.assign(cur,o);draw();await api('PATCH',{id:cur.id,...o})}
@@ -256,12 +301,6 @@ function moChart(R){
   const dates=[0,Math.floor((n-1)/2),n-1].map((i,j)=>`<text x=${X(i)} y=${Z+H+16} class=gt style="text-anchor:${j==0?'start':j==2?'end':'middle'}">${fmt(R[i].d)}</text>`).join('');
   return`<div class=cw><svg viewBox="0 0 ${W} ${Z+H+22}"><defs><linearGradient id=sg gradientUnits=userSpaceOnUse x1=0 y1=${Y(hi)} x2=0 y2=${Y(lo)}><stop offset=0 style="stop-color:var(--blue)" /><stop offset=1 style="stop-color:var(--mute)" /></linearGradient><linearGradient id=af x1=0 y1=0 x2=0 y2=1><stop offset=0 style="stop-color:var(--blue);stop-opacity:.16" /><stop offset=1 style="stop-color:var(--blue);stop-opacity:0" /></linearGradient></defs>${grid}${line}<circle cx=${L[0]} cy=${L[1]} r=4 class=pk /><text x=${Math.min(L[0],W-12)} y=${L[1]-10} class=pt>${Math.round(lv)}</text>${dates}</svg><i class=cxl hidden></i><div class=tt hidden></div></div>`;
 }
-function renderMo(){
-  MD=moData();MR=MD.slice(-RG);
-  $('#mb').innerHTML=MR.some(r=>r.v!==null)?moChart(MR):'<p class=sum>Finish a few Alpha and your line shows up here.</p>';
-  document.querySelectorAll('#rg button').forEach(b=>b.classList.toggle('on',+b.dataset.rg===RG));
-}
-const openMo=()=>{renderMo();$('#mo').showModal()};
 function tip(e,hide){
   const c=e.target.closest?.('.cw');if(!c)return;const tt=c.querySelector('.tt'),cx=c.querySelector('.cxl');
   if(hide){tt.hidden=cx.hidden=true;return}
@@ -269,9 +308,31 @@ function tip(e,hide){
   tt.innerHTML=`<b>${fmt(k.d)}</b>${k.v===null?'–':Math.round(k.v)}`;
   tt.style.left=`clamp(50px,${x}%,calc(100% - 50px))`;cx.style.left=x+'%';tt.hidden=cx.hidden=false;
 }
-$('#mb').addEventListener('pointermove',tip);$('#mb').addEventListener('pointerdown',tip);
-$('#mb').addEventListener('pointerout',e=>{if(!e.relatedTarget?.closest?.('.cw'))tip(e,1)});
-$('#mx').onclick=()=>$('#mo').close();
+document.addEventListener('pointermove',tip);document.addEventListener('pointerdown',tip);
+document.addEventListener('pointerout',e=>{if(!e.relatedTarget?.closest?.('.cw'))tip(e,1)});
+const SVG=d=>`<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const VI={list:'M3 5h14M3 10h14M3 15h14',board:'M3 4h4v12H3zM8 4h4v8H8zM13 4h4v10h-4z',dash:'M3 17v-7M8 17V4M13 17V9M17 17v-5'};
+$('#vpop').innerHTML=[['list','List','Your Alpha for the day'],['board','Board','Drag Alpha through the stages'],['dash','Dashboard','Momentum and habit stats']].map(([k,n,d])=>`<button data-v=${k}>${SVG(VI[k])}<span><b>${n}</b><small>${d}</small></span>${SVG('M4 10.5l4 4 8-9').replace('<svg','<svg class=tick')}</button>`).join('');
+function setStatus(id,col){
+  const x=T.find(a=>a.id===id);if(!x||colOf(x)===col)return;const b={id};
+  if(col==='done'){x.completed=today();b.completed=x.completed}else{x.completed=null;b.completed=null;x.status=col==='prog'?'In progress':'Not started';b.status=x.status}
+  draw();localStorage.t=JSON.stringify(T);api('PATCH',b).catch(err);
+}
+// drag and drop with pointer events: mouse drags at once, touch needs a short press (so scrolling still works)
+let dg=null,jd=0;
+function dgStart(x,y){if(!dg||dg.on)return;dg.on=true;const r=dg.el.getBoundingClientRect(),g=dg.el.cloneNode(true);dg.dx=x-r.left;dg.dy=y-r.top;g.classList.add('ghost');g.style.setProperty('--w',r.width+'px');document.body.appendChild(g);dg.g=g;dg.el.classList.add('dragging');dgMove(x,y);navigator.vibrate?.(8)}
+function dgMove(x,y){dg.g.style.left=x-dg.dx+'px';dg.g.style.top=y-dg.dy+'px';document.querySelectorAll('.kcol').forEach(c=>c.classList.remove('over'));const c=document.elementFromPoint(x,y)?.closest('.kcol');c?.classList.add('over');dg.col=c?c.dataset.col:null;dg.sx=x<50?-14:x>innerWidth-50?14:0;dg.sy=y<90?-12:y>innerHeight-90?12:0}
+function dgEnd(drop){if(!dg)return;clearTimeout(dg.tm);if(dg.on){dg.g.remove();dg.el.classList.remove('dragging');document.querySelectorAll('.kcol').forEach(c=>c.classList.remove('over'));jd=Date.now();if(drop&&dg.col)setStatus(dg.id,dg.col)}dg=null}
+document.addEventListener('pointerdown',e=>{const c=e.target.closest?.('.kc');if(!c||e.target.closest('.chk')||e.button>0)return;
+  dg={id:c.dataset.kid,el:c,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType!=='mouse',sx:0,sy:0};
+  if(dg.touch)dg.tm=setTimeout(()=>dgStart(e.clientX,e.clientY),260)});
+document.addEventListener('pointermove',e=>{if(!dg)return;
+  if(!dg.on){const m=Math.hypot(e.clientX-dg.x,e.clientY-dg.y);if(!dg.touch&&m>5)dgStart(e.clientX,e.clientY);else if(dg.touch&&m>10){clearTimeout(dg.tm);dg=null}return}
+  dgMove(e.clientX,e.clientY)});
+document.addEventListener('pointerup',()=>dgEnd(1));document.addEventListener('pointercancel',()=>dgEnd(0));
+document.addEventListener('touchmove',e=>{if(dg&&dg.on)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest?.('.kc'))e.preventDefault()});
+setInterval(()=>{if(dg&&dg.on){const b=document.querySelector('.board');if(dg.sx&&b)b.scrollLeft+=dg.sx;if(dg.sy)scrollBy(0,dg.sy)}},16);
 function showDay(i){
   const s=DAYS[i],r=(x,ok)=>`<div class=hrow><span class="ic ${ok?'y':'n'}">${ok?CK:X}</span><div class=body><div class=nm>${esc(x.name)}${x.series?RP:''}</div><div class=meta>${x.completed&&!ok?`<span>Done ${dm(x.completed)}</span>`:''}${dots(x.importance)}</div></div></div>`;
   $('#dayT').textContent=P(s.d).toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'});

@@ -20,7 +20,7 @@ const toTask = p => {
     id: p.id, created: p.created_time.slice(0, 10), name: txt(q.Name.title), category: q.Category.select?.name || '',
     importance: q.Importance.number || 3, start: q.Start.date?.start || null, deadline: q.Deadline.date?.start || null,
     completed: q.Completed.date?.start || null, notes: txt(q.Notes.rich_text), repeat: q.Repeat.select?.name || 'none',
-    span: q.Span.number ?? 0, series: txt(q.Series.rich_text),
+    span: q.Span.number ?? 0, series: txt(q.Series.rich_text), status: q.Status?.select?.name || '',
   };
 };
 const toProps = t => {
@@ -33,6 +33,7 @@ const toProps = t => {
   if ('notes' in t) o.Notes = { rich_text: [{ text: { content: t.notes || '' } }] };
   if ('repeat' in t) o.Repeat = { select: { name: t.repeat } };
   if ('span' in t) o.Span = { number: t.span };
+  if ('status' in t) o.Status = { select: t.status ? { name: t.status } : null };
   if ('series' in t) o.Series = { rich_text: [{ text: { content: t.series } }] };
   return o;
 };
@@ -79,7 +80,7 @@ async function handle(request, env) {
   try {
     const m = request.method, b = m === 'POST' || m === 'PATCH' ? await request.json() : {};
     if (q.get('setup')) { // one-time: adds all columns to your Notion database
-      await nf('/databases/' + DB, 'PATCH', { properties: { Category: { select: {} }, Importance: { number: {} }, Start: { date: {} }, Deadline: { date: {} }, Completed: { date: {} }, Notes: { rich_text: {} }, Repeat: { select: {} }, Span: { number: {} }, Series: { rich_text: {} } } });
+      await nf('/databases/' + DB, 'PATCH', { properties: { Category: { select: {} }, Importance: { number: {} }, Start: { date: {} }, Deadline: { date: {} }, Completed: { date: {} }, Notes: { rich_text: {} }, Repeat: { select: {} }, Span: { number: {} }, Series: { rich_text: {} }, Status: { select: {} } } });
       return res(200, { ok: 'Database is ready' });
     }
     if (m === 'GET') { const t = await list(); return res(200, [...t, ...await sync(t)]); }
