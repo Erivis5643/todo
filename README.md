@@ -21,3 +21,6 @@ Open the address in Safari > Share > Add to Home Screen.
 - The Board needs one extra Notion column ("Status"). After deploying, open `/api?setup=1&key=YOUR_PASSWORD` once more to add it.
 - Habits are repeating tasks that repeat daily. They sit in their own "Habits" section in the list.
 - Counters: write the count and goal in the title, for example "Send emails 4/10". The numbers become a counter with +1. This needs two more Notion columns ("Goal", "Count"): open `/api?setup=1&key=YOUR_PASSWORD` once more after deploying.
+
+## Work view
+A checklist for the hotel shift. It lives only on the device you use (localStorage, nothing goes to Notion). Daily items uncheck themselves every day at 03:00, weekly ones every Monday. "Extras" you add stay until you tick them, and items with a later date appear on that day.
