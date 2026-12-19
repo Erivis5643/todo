@@ -23,4 +23,7 @@ Open the address in Safari > Share > Add to Home Screen.
 - Counters: write the count and goal in the title, for example "Send emails 4/10". The numbers become a counter with +1. This needs two more Notion columns ("Goal", "Count"): open `/api?setup=1&key=YOUR_PASSWORD` once more after deploying.
 
 ## Work view
-A checklist for the hotel shift. It lives only on the device you use (localStorage, nothing goes to Notion). Daily items uncheck themselves every day at 03:00, weekly ones every Monday. "Extras" you add stay until you tick them, and items with a later date appear on that day.
+A checklist for the hotel shift. The ticks live only on the device you use (localStorage) and uncheck themselves every day at 03:00. Below it is a note that saves by itself to Notion (a row named "__note:work") and stays until you delete the text.
+
+## Notes view
+A list with sub-lists, saved as indented text in Notion (a row named "__note:list"). Tap a line to edit it, + adds a sub item, the cross removes it. No database changes or setup link are needed for the notes.

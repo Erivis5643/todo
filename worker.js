@@ -80,10 +80,23 @@ async function handle(request, env) {
   if (!pw) return res(401, { error: 'APP_PASSWORD is not set on the server. Add it under Settings > Variables and Secrets, then redeploy.' });
   if ((request.headers.get('x-key') || q.get('key') || '').trim() !== pw) return res(401, { error: 'Wrong password' });
   try {
-    const m = request.method, b = m === 'POST' || m === 'PATCH' ? await request.json() : {};
+    const m = request.method, b = m === 'POST' || m === 'PATCH' || m === 'PUT' ? await request.json() : {};
     if (q.get('setup')) { // one-time: adds all columns to your Notion database
       await nf('/databases/' + DB, 'PATCH', { properties: { Category: { select: {} }, Importance: { number: {} }, Start: { date: {} }, Deadline: { date: {} }, Completed: { date: {} }, Notes: { rich_text: {} }, Repeat: { select: {} }, Span: { number: {} }, Series: { rich_text: {} }, Status: { select: {} }, Goal: { number: {} }, Count: { number: {} } } });
       return res(200, { ok: 'Database is ready' });
+    }
+    if (q.get('notes')) { // all notes: { work: '...', list: '...' }
+      const r = await nf(`/databases/${DB}/query`, 'POST', { page_size: 10, filter: { property: 'Name', title: { starts_with: '__note:' } } });
+      const o = {}; for (const p of r.results) o[txt(p.properties.Name.title).slice(7)] = txt(p.properties.Notes.rich_text);
+      return res(200, o);
+    }
+    if (q.get('note') && m === 'PUT') { // save one note (text is split into 2000-character pieces for Notion)
+      const name = '__note:' + q.get('note'), text = String(b.text || '').slice(0, 180000);
+      const r = await nf(`/databases/${DB}/query`, 'POST', { page_size: 1, filter: { property: 'Name', title: { equals: name } } });
+      const rt = (text.match(/[\s\S]{1,2000}/g) || []).map(c => ({ text: { content: c } }));
+      if (r.results[0]) await nf('/pages/' + r.results[0].id, 'PATCH', { properties: { Notes: { rich_text: rt } } });
+      else await nf('/pages', 'POST', { parent: { database_id: DB }, properties: { Name: { title: [{ text: { content: name } }] }, Notes: { rich_text: rt } } });
+      return res(200, { ok: 1 });
     }
     if (m === 'GET') { const t = await list(); return res(200, [...t, ...await sync(t)]); }
     if (m === 'POST') return res(200, await create(b));
