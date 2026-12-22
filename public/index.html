@@ -114,6 +114,16 @@ h2 em{font-style:normal;font-weight:650;margin-left:7px;color:var(--blue)}.ip{co
 .nc{break-inside:avoid;margin-bottom:12px;padding:4px;border-radius:16px;background:var(--card)}
 .nh,.nsb{position:relative;display:flex;align-items:center;gap:8px;padding:9px 12px}.nh{font-weight:650}.nsb{padding-left:34px}.nsb::before{content:"";position:absolute;left:18px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--mute)}
 .nt{flex:1;min-width:0;overflow-wrap:anywhere;cursor:text}.nb{display:grid;flex:none;padding:5px;border:0;border-radius:8px;background:none;color:var(--blue);cursor:pointer}.nei{flex:1;width:auto;padding:6px 10px;border-radius:10px}
+/* Alpha/Omega overview */
+#day{width:min(540px,94vw);max-height:90vh;padding:16px 18px 18px}#day[open]{display:flex;flex-direction:column}#dayB{min-height:0;overflow-y:auto}@media(max-width:640px){#day{width:100%}}
+.dt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.dt h3{font-size:17px}
+.dxb{display:grid;place-items:center;flex:none;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:var(--bg);color:var(--mute);cursor:pointer}
+.ds{display:flex;align-items:center;gap:18px;margin-bottom:10px;padding:12px 14px;border-radius:16px;background:var(--bg)}
+.ring{position:relative;display:grid;place-items:center;flex:none;width:68px;height:68px;border-radius:50%;background:conic-gradient(var(--blue) calc(var(--p)*1%),var(--line) 0)}.ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}.ring b{position:relative;font-size:19px;letter-spacing:-.02em}.ring small{margin-left:1px;color:var(--mute);font-size:11px}
+.dsn{display:flex;gap:28px}.dsn small{display:block;color:var(--mute);font-size:13px;font-weight:600}.dsn b{font-size:28px;line-height:1.1;letter-spacing:-.03em}
+.dl{display:grid;grid-template-columns:1fr;gap:0 22px}@media(min-width:520px){.dl{grid-template-columns:1fr 1fr}}
+.dr{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.dr .ic{width:19px;height:19px;margin:0}.dr .ic svg{width:10px;height:10px}.dn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dr small{color:var(--mute);font-size:11.5px}.dr .rp{margin:0}
+.ic.p{border:1.6px solid var(--line);background:none}.dash{padding:0 2px;color:var(--mute);font-weight:700}
 </style>
 </head>
 <body>
@@ -139,7 +149,7 @@ h2 em{font-style:normal;font-weight:650;margin-left:7px;color:var(--blue)}.ip{co
       <div><label>Deadline</label><input type="date" id="dl"></div>
     </div>
     <div class="chips"><button type="button" data-t>Today</button><button type="button" data-d="7">+1 week</button><button type="button" data-d="14">+2 weeks</button><button type="button" data-d="30">+1 month</button><button type="button" data-d="">No deadline</button></div>
-    <label>Importance</label>
+    <label>Importance <small style="color:var(--mute)">(1 = optional)</small></label>
     <div class="seg" id="imp"><button type="button" data-i="1">1</button><button type="button" data-i="2">2</button><button type="button" data-i="3">3</button><button type="button" data-i="4">4</button><button type="button" data-i="5">5</button></div>
     <div id="rw">
       <label>Repeat</label>
@@ -153,7 +163,7 @@ h2 em{font-style:normal;font-weight:650;margin-left:7px;color:var(--blue)}.ip{co
     <div class="acts"><button type="button" class="btn del" id="del" hidden>Delete</button><button class="btn">Save</button></div>
   </form>
 </dialog>
-<dialog id="day"><h3 id="dayT"></h3><div id="dayB"></div><button class="btn" id="dx" style="width:100%;margin-top:18px;padding:12px">Close</button></dialog>
+<dialog id="day"><div class="dt"><h3 id="dayT"></h3><button class="dxb" id="dx" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div><div id="dayB"></div></dialog>
 
 <script>
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
@@ -165,7 +175,7 @@ const today=()=>iso(new Date(Date.now()-108e5)); // the day ends at 03:00
 const dm=s=>`${s.slice(8)}.${s.slice(5,7)}.`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const isT=x=>x.repeat!=='none'&&!x.series;
-const dots=n=>`<span class=dots>${[1,2,3,4,5].map(i=>`<i${i<=n?' class=on':''}></i>`).join('')}</span>`;
+const dots=n=>n===1?'<span class=dash title=Optional>-</span>':`<span class=dots>${[1,2,3,4,5].map(i=>`<i${i<=n?' class=on':''}></i>`).join('')}</span>`;
 function firstOn(s,r,n){if(r==='daily')return s;for(let i=0;i<400;i++){const d=add(s,i);if(r==='weekly'?P(d).getDay()===n:+d.slice(8)===n)return d}return s}
 let DAYS=[],wd=1,md=1,view=0,HS=new Set(),DD='',V=localStorage.v||'list',cs='todo',cs0='todo';
 if(!['list','board','dash','work','notes'].includes(V))V='list';
@@ -190,8 +200,8 @@ function draw(){
   HS=new Set(T.filter(x=>isT(x)&&x.repeat==='daily').map(x=>x.id));
   // completion chart: a task counts on its deadline day (undated tasks on the day they are finished)
   const S=[...Array(8)].map((_,i)=>{const d=add(t,i-6),items=[];let n=0,k=0;
-    inst.forEach(x=>{if((x.deadline||x.completed)!==d)return;const ok=!!x.completed&&(!x.deadline||x.completed<=x.deadline);n+=x.importance;if(ok)k+=x.importance;items.push({x,ok})});
-    return{d,items,n,p:n?Math.round(100*k/n):0,full:n>0&&k===n,early:inst.filter(x=>x.completed===d&&x.deadline>d)}});
+    inst.forEach(x=>{const ok=!!x.completed&&(!x.deadline||x.completed<=x.deadline);if((ok?x.completed:x.deadline||x.completed)!==d)return;if(x.importance===1&&!ok)return;n+=x.importance;if(ok)k+=x.importance;items.push({x,ok})});
+    return{d,items,n,p:n?Math.round(100*k/n):0,full:n>0&&k===n}});
   DAYS=S;
   const ch=$('#chart');
   if(!ch.children.length)ch.innerHTML=S.map((_,i)=>`<div data-day=${i}${i==6?' class=t':i==7?' class=nx':''}><div class=track><div class=fill></div><em class=mk></em></div><span></span></div>`).join('');
@@ -207,7 +217,8 @@ function draw(){
   const sort=a=>a.sort((a,b)=>pr(b)-pr(a)||left(a)-left(b));
   const open=inst.filter(x=>!x.completed);
   const live=x=>!x.deadline||x.deadline>=ref||(x.goal>0&&x.count>0);
-  const now=sort(open.filter(x=>(!x.start||x.start<=ref)&&live(x)&&!isHab(x)));
+  const base=open.filter(x=>(!x.start||x.start<=ref)&&live(x)&&!isHab(x));
+  const now=sort(base.filter(x=>x.importance!==1)),opt=sort(base.filter(x=>x.importance===1));
   const hab=inst.filter(x=>isHab(x)&&x.deadline===ref&&!x.completed).sort((a,b)=>!!a.completed-!!b.completed||b.importance-a.importance);
   const done=view?[]:inst.filter(x=>x.completed===t),rules=T.filter(isT);
 
@@ -229,13 +240,14 @@ function draw(){
   $('#vnm').textContent={list:'List',board:'Board',dash:'Dashboard',work:'Work',notes:'Notes'}[V];$('#bd').textContent=P(ref).toLocaleDateString('en',{weekday:'long',day:'numeric',month:'short'});$('#vic').innerHTML=SVG(VI[V]);document.querySelectorAll('#vpop [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===V));
   const listHTML=()=>(now.length?`<div class=list>${now.map(x=>row(x)).join('')}</div>`:`<div class="list empty">${T.length?'All clear for now.':'No Alpha yet. Add your first one.'}</div>`)+
     (hab.length?`<h2>Habits<em>${hab.length}</em></h2><div class=list>${hab.map(x=>row(x)).join('')}</div>`:'')+
+    sec('Optional',opt)+
     sec('Omega today',done)+
     (rules.length?`<details><summary>Repeating (${rules.length})</summary><div class=list>${rules.map(x=>row(x,1)).join('')}</div></details>`:'');
   const dueL=x=>{if(!x.deadline)return'';const d=diff(t,x.deadline);return`<span class="${d<=0?'dueT':''}">${d===0?'Due today':d===1?'Due tomorrow':'Due '+dm(x.deadline)}</span>`};
   const card=x=>`<div class="kc${x.completed?' done':''}" data-kid="${x.id}"><div class=kt><button class=chk aria-label="Done">${CK}</button><div class=nm>${esc(x.name)}${x.series&&!isHab(x)?RP:''}</div>${x.goal?cnt(x):''}${x.completed?'':`<button class=adv data-adv="${x.id}" aria-label="Move on">${ic('M6 3.5l4.5 4.5L6 12.5')}</button>`}</div>${x.notes?`<div class=kn>${esc(x.notes)}</div>`:''}<div class=meta>${x.completed?`<span>${x.completed===t?'Done today':'Done '+dm(x.completed)}</span>`:isHab(x)?'<span>Habit</span>':dueL(x)}${x.status==='In progress'&&!x.completed?'<span class=ip>In progress</span>':''}${dots(x.importance)}</div>${x.goal?pg(x):''}</div>`;
   const boardHTML=()=>{
     const it={todo:[],prog:[],done:inst.filter(x=>x.completed===t).sort((a,b)=>a.completed<b.completed?1:-1)};
-    now.forEach(x=>it[colOf(x)].push(x));hab.forEach(x=>it[colOf(x)].push(x));
+    [...now,...opt].forEach(x=>it[colOf(x)].push(x));hab.forEach(x=>it[colOf(x)].push(x));
     return`<div class=board>${[['todo','Alpha'],['prog','In progress'],['done','Omega']].map(([k,n])=>`<div class=kcol data-col=${k}><div class=kh><b>${n}</b><span>${it[k].length}</span></div><div class=kb>${it[k].map(card).join('')||'<div class=kx>Drop here</div>'}</div></div>`).join('')}</div>`};
   const dashHTML=()=>{
     MD=moData();MR=MD.slice(-RG);
@@ -295,7 +307,7 @@ document.addEventListener('click',e=>{
   if(g('[data-t]'))return $('#dl').value=today();
   if(g('[data-w]'))return setWd(+g('[data-w]').dataset.w);
   if(g('[data-m]'))return setMd(+g('[data-m]').dataset.m);
-  if(g('[data-day]')){const i=+g('[data-day]').dataset.day;if(i<6)return showDay(i);view=i-6;V='list';localStorage.v=V;return draw()}
+  if(g('[data-day]')){const i=+g('[data-day]').dataset.day;if(i<=6){if(i===6&&view){view=0;draw()}return showDay(i)}view=view?0:1;V='list';localStorage.v=V;return draw()}
   if(e.target===$('#day'))return $('#day').close();
   if(e.target===$('#dlg'))return $('#dlg').close();
   const row=g('.task');if(!row)return;
@@ -324,7 +336,7 @@ const fmt=d=>P(d).toLocaleDateString('en',{day:'numeric',month:'short'});
 //  - 100% streak lift: grows with every perfect day in a row and never saturates, so near-perfect averages still show growth
 function moData(){
   const t=today(),by={};
-  T.filter(x=>!isT(x)).forEach(x=>{const d=x.deadline||x.completed;if(!d)return;const ok=!!x.completed&&(!x.deadline||x.completed<=x.deadline),s=by[d]=by[d]||{n:0,k:0};s.n+=x.importance;if(ok)s.k+=x.importance});
+  T.filter(x=>!isT(x)).forEach(x=>{const ok=!!x.completed&&(!x.deadline||x.completed<=x.deadline),d=ok?x.completed:x.deadline||x.completed;if(!d||(x.importance===1&&!ok))return;const s=by[d]=by[d]||{n:0,k:0};s.n+=x.importance;if(ok)s.k+=x.importance});
   let st=0,e=null,ls=0,v=null;const hist=[];
   return[...Array(100)].map((_,i)=>{const d=add(t,i-99),s=by[d]||{n:0,k:0},p=s.n?100*s.k/s.n:null;
     if(p!==null&&(d<t||p===100)){ // a day counts once it is over (or already perfect)
@@ -458,13 +470,15 @@ document.addEventListener('keydown',e=>{const el=e.target;
   if(el.id==='nli'&&e.key==='Enter'){e.preventDefault();return nAdd()}
   if(el.classList?.contains('nei')){if(e.key==='Enter'){e.preventDefault();nCommit(el,true)}if(e.key==='Escape'){el.dataset.done=1;NA=NE=null;draw()}}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){flushNote('work');flushNote('list')}});
+$('#dx').onclick=()=>$('#day').close();
 function showDay(i){
-  const s=DAYS[i],r=(x,ok)=>`<div class=hrow><span class="ic ${ok?'y':'n'}">${ok?CK:X}</span><div class=body><div class=nm>${esc(x.name)}${x.series?RP:''}</div><div class=meta>${x.completed&&!ok?`<span>Done ${dm(x.completed)}</span>`:''}${dots(x.importance)}</div></div></div>`;
-  $('#dayT').textContent=P(s.d).toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'});
-  $('#dayB').innerHTML=(s.items.length?`<div class=st><div><small>α</small><b>${s.items.length}</b></div><div><small>Ω</small><b>${s.items.filter(a=>a.ok).length}</b></div><div><small>%</small><b>${s.p}</b></div></div>`+s.items.map(a=>r(a.x,a.ok)).join(''):'<p class=sum>No Alpha that day.</p>')+(s.early.length?'<h2>Also Omega</h2>'+s.early.map(x=>r(x,1)).join(''):'');
+  const s=DAYS[i],now=i===6,om=s.items.filter(a=>a.ok).length;
+  const its=[...s.items].sort((a,b)=>!!b.ok-!!a.ok||b.x.importance-a.x.importance);
+  const r=a=>`<div class=dr><span class="ic ${a.ok?'y':now?'p':'n'}">${a.ok?CK:now?'':X}</span><span class=dn>${esc(a.x.name)}</span>${a.x.completed&&!a.ok?`<small>done ${dm(a.x.completed)}</small>`:''}${a.x.series&&!isHab(a.x)?RP:''}${dots(a.x.importance)}</div>`;
+  $('#dayT').textContent=(now?'Today, ':'')+P(s.d).toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'});
+  $('#dayB').innerHTML=its.length?`<div class=ds><div class=ring style="--p:${s.p}"><b>${s.p}<small>%</small></b></div><div class=dsn><div><small>α</small><b>${its.length}</b></div><div><small>Ω</small><b>${om}</b></div></div></div><div class=dl>${its.map(r).join('')}</div>`:'<p class=sum>No Alpha that day.</p>';
   $('#day').showModal();
 }
-$('#dx').onclick=()=>$('#day').close();
 document.addEventListener('visibilitychange',()=>!document.hidden&&(load(),loadNotes()));
 if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js');
 draw();load();loadNotes();
